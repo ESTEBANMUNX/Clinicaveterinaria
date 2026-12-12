@@ -2,3 +2,5 @@
 exclude:
   - PENDIENTES.md
   - tests
+  - vercel.json
+  - .vercelignore
