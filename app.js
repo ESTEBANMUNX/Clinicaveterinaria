@@ -87,6 +87,16 @@ form.addEventListener('submit', e => {
   });
 })();
 
+// Guía de urgencia: cualquier señal marcada cambia la respuesta a "llama ya"
+(function(){
+  const box = document.getElementById('urg-result');
+  if (!box) return;
+  const inputs = [...document.querySelectorAll('#urgencia input[name="senal"]')];
+  const update = () => { box.dataset.state = inputs.some(i => i.checked) ? 'urgent' : 'none'; };
+  inputs.forEach(i => i.addEventListener('change', update));
+  update();
+})();
+
 // Menú: marcar la sección visible
 (function(){
   const links = [...document.querySelectorAll('.nav ul a')];

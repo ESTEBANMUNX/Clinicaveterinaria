@@ -84,7 +84,7 @@ input,textarea{caret-color:var(--ember)}
 .nav{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--ash)}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;font-size:14px;font-weight:500;text-decoration:none;padding:8px 16px;border-radius:50px}
+.nav ul a{display:block;font-size:14px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:50px;white-space:nowrap}
 .nav ul a:hover{background:var(--fog)}
 .nav ul a.active{background:var(--ink);color:var(--white)}
 .logo{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;line-height:1;text-align:center}
@@ -118,6 +118,28 @@ input,textarea{caret-color:var(--ember)}
 .section{padding:100px 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
 .head p{margin:12px 0 0;max-width:36em}
+
+/* Urgency guide */
+.urgencia{padding-bottom:0}
+.urgencia .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.urg-intro .lede{margin-top:20px}
+.urg-fine{margin:16px 0 0;font-size:14px;color:var(--stone-text)}
+.urg-panel{background:var(--fog);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.urg-panel fieldset{border:0;margin:0;padding:0;min-width:0}
+.signs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sign{display:flex;gap:12px;align-items:flex-start;height:100%;background:var(--white);border:1px solid var(--ash);border-radius:24px;padding:14px 18px;font-size:15px;line-height:1.45;cursor:pointer;touch-action:manipulation;transition:border-color .15s ease,background-color .15s ease}
+.sign input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+.sign:has(input:checked){border-color:var(--ink);background:var(--sky);box-shadow:inset 0 0 0 1px var(--ink)}
+.urg-result{border-radius:20px;padding:24px;background:var(--white);border:1px solid var(--ash)}
+.urg-msg{margin:0 0 18px;font-size:17px;line-height:1.55}
+.urg-result[data-state="none"] .urg-msg[data-when="urgent"],
+.urg-result[data-state="urgent"] .urg-msg[data-when="none"]{display:none}
+.urg-result[data-state="none"] .urg-maps,
+.urg-result[data-state="urgent"] .urg-cita{display:none}
+.urg-result[data-state="urgent"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.urg-result[data-state="urgent"] .btn-fill{background:var(--white);color:var(--ink);border-color:var(--white)}
+.urg-result[data-state="urgent"] .btn-line{color:var(--white);border-color:var(--white)}
+.hero-link{font-size:15px;font-weight:500;color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--ember);align-self:flex-start;padding:6px 0}
 
 /* Services */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -161,11 +183,12 @@ input,textarea{caret-color:var(--ember)}
 .citas .lede{margin-top:20px}
 .note{margin-top:28px;background:rgba(255,255,255,.45);border-radius:20px;padding:20px 24px;font-size:15px}
 .note strong{color:var(--ink)}
+.wa-direct{margin-top:20px}
 form{background:var(--white);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
 label{font-size:14px;font-weight:500}
-input,select,textarea{font:inherit;font-size:15px;color:var(--cocoa);border:1px solid var(--ash);border-radius:60px;padding:14px 20px;background:var(--white);width:100%}
+input,select,textarea{min-width:0;font:inherit;font-size:15px;color:var(--cocoa);border:1px solid var(--ash);border-radius:60px;padding:14px 20px;background:var(--white);width:100%}
 textarea{border-radius:24px;min-height:110px;resize:vertical}
 input::placeholder,textarea::placeholder{color:var(--stone-text)}
 input[aria-invalid="true"]{border-color:#c2410c;box-shadow:inset 0 0 0 .5px #c2410c}
@@ -204,15 +227,21 @@ footer .bottom a{text-decoration:none}
 /* Mobile call bar */
 .callbar{display:none}
 
-@media (max-width:960px){
+@media (max-width:1279px){
   .nav ul{display:none}
   .nav .wrap{grid-template-columns:auto 1fr}
   .logo{text-align:left}
+}
+@media (max-width:960px){
   .hero .wrap,.about .wrap,.citas .wrap,.where .wrap,.voices-top{grid-template-columns:minmax(0,1fr)}
   .hero-copy{padding:56px 0 8px}
   .hero-photo{min-height:360px;margin:0 calc(-1 * var(--gutter))}
   .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid3,.quotes{grid-template-columns:1fr}
+  .grid3,.quotes,.signs{grid-template-columns:1fr}
+  .urgencia .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .urg-panel{padding:16px;gap:16px}
+  .urg-result{padding:20px}
+  .urg-result .btn{flex:1 1 100%;justify-content:center;padding:15px 18px;font-size:15px}
   .section{padding:72px 0}
   .score{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
   .map,.map iframe{min-height:340px}
@@ -223,8 +252,11 @@ footer .bottom a{text-decoration:none}
   .callbar .btn-line{background:var(--white)}
   footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 }
+@media (max-width:400px){
+  .btn{white-space:normal;text-align:center;justify-content:center;line-height:1.25}
+}
 @media (max-width:560px){
-  form{grid-template-columns:1fr;padding:24px}
+  form{grid-template-columns:minmax(0,1fr);padding:24px}
   .nav .btn{display:none}
   .announce{font-size:13px}
 }
@@ -240,7 +272,7 @@ footer .bottom a{text-decoration:none}
     <nav aria-label="Principal">
       <ul>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#urgencia">¿Urgencia?</a></li>
         <li><a href="#opiniones">Opiniones</a></li>
         <li><a href="#citas">Citas</a></li>
         <li><a href="#ubicacion">Ubicación</a></li>
@@ -263,6 +295,7 @@ footer .bottom a{text-decoration:none}
         <a class="btn btn-fill" href="tel:+576016881334">Llamar al (601) 688 1334</a>
         <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=4.7470017,-74.0980054" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
+      <a class="hero-link" href="#urgencia">¿No sabes si es urgente? Revisa las señales</a>
     </div>
     <div class="hero-photo">
       <!-- Foto tomada de la ficha de Google Maps: reemplazar por una foto propia de la clínica -->
@@ -280,6 +313,41 @@ footer .bottom a{text-decoration:none}
       <li><strong>Parqueadero gratis</strong>En la calle</li>
       <li><strong>Parqueadero accesible</strong>Para silla de ruedas</li>
     </ul>
+  </div>
+</section>
+
+<!-- URGENCIA: lista de señales por confirmar con los veterinarios de la clínica -->
+<section class="section urgencia" id="urgencia" aria-labelledby="urgencia-title">
+  <div class="wrap">
+    <div class="urg-intro">
+      <h2 class="display d-section" id="urgencia-title">¿Es una urgencia?</h2>
+      <p class="lede">Marca lo que notas en tu mascota. Si marcas cualquiera de estas señales, llámanos ya: no esperes a una cita.</p>
+      <p class="urg-fine">Esta guía no reemplaza la valoración de un veterinario. Si tienes dudas, llama.</p>
+    </div>
+    <div class="urg-panel">
+      <fieldset>
+        <legend class="sr-only">Señales de urgencia</legend>
+        <ul class="signs">
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Le cuesta respirar, o tiene las encías moradas o muy pálidas</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Convulsiona, se desmayó o no se puede levantar</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Comió algo tóxico: veneno, medicamentos, chocolate o uvas</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Sangra mucho o tuvo un accidente</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Tiene el abdomen hinchado y duro, o intenta vomitar sin poder</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Hace fuerza para orinar y no le sale</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Vomita o tiene diarrea muchas veces, o con sangre</span></label></li>
+          <li><label class="sign"><input type="checkbox" name="senal"> <span>Tiene un dolor fuerte: llora, se queja o no deja que lo toquen</span></label></li>
+        </ul>
+      </fieldset>
+      <div class="urg-result" id="urg-result" data-state="none" role="status">
+        <p class="urg-msg" data-when="none">Si no ves ninguna de estas señales, <strong>puedes pedir una cita</strong>. Si dudas, llámanos y te orientamos por teléfono.</p>
+        <p class="urg-msg" data-when="urgent"><strong>Esto puede ser una urgencia.</strong> Llámanos ahora y te decimos qué hacer mientras llegas. Atendemos sin cita, a cualquier hora.</p>
+        <div class="actions">
+          <a class="btn btn-fill" href="tel:+576016881334">Llamar al (601) 688 1334</a>
+          <a class="btn btn-line urg-cita" href="#citas">Pedir una cita</a>
+          <a class="btn btn-line urg-maps" href="https://www.google.com/maps/dir/?api=1&amp;destination=4.7470017,-74.0980054" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -382,6 +450,7 @@ footer .bottom a{text-decoration:none}
       <h2 class="display d-section">Pide tu cita</h2>
       <p class="lede">Para consultas, vacunas y controles te recomendamos pedir cita. Déjanos tus datos y te confirmamos la hora.</p>
       <div class="note"><strong>¿Es una urgencia?</strong> No esperes respuesta: ven directo o llama al <a href="tel:+576016881334"><strong>(601) 688 1334</strong></a>. Atendemos urgencias sin cita, a cualquier hora.</div>
+      <div class="actions wa-direct"><a class="btn btn-line" href="https://wa.me/573105581478?text=Hola%2C%20quiero%20pedir%20una%20cita." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
     <form id="cita-form" novalidate>
       <div class="field"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej. Laura Gómez" required aria-describedby="e-nombre"><p class="err" id="e-nombre"></p></div>

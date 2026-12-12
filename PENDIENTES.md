@@ -10,9 +10,10 @@ Lo que tiene que entregar la clínica o decidir quien publique la web.
    - agregar la línea `Sitemap:` en `robots.txt`.
 4. **Imagen para compartir** en WhatsApp y redes: `og.jpg` de 1200x630 px.
 5. **Servicios.** Confirmar la lista de servicios de `index.html` con la clínica.
-6. **Opiniones.** Pedir permiso a las clientas cuyas opiniones se resumen, o reemplazarlas por citas autorizadas.
-7. **Medición.** Elegir una analítica que respete la privacidad y contar los clics en Llamar, WhatsApp y Cómo llegar. Al agregarla, sumar su dominio a `script-src` y `connect-src` en `_headers`.
-8. **Monitor de disponibilidad.** Un servicio gratuito que revise cada pocos minutos que la página responde.
+6. **Guía "¿Es una urgencia?".** Que los veterinarios revisen y ajusten la lista de señales en `index.html` (sección `#urgencia`).
+7. **Opiniones.** Pedir permiso a las clientas cuyas opiniones se resumen, o reemplazarlas por citas autorizadas.
+8. **Medición.** Elegir una analítica que respete la privacidad y contar los clics en Llamar, WhatsApp y Cómo llegar. Al agregarla, sumar su dominio a `script-src` y `connect-src` en `_headers`.
+9. **Monitor de disponibilidad.** Un servicio gratuito que revise cada pocos minutos que la página responde.
 
 ## Pruebas
 

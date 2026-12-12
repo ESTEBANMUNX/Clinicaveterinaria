@@ -27,6 +27,14 @@ for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], [
   const callBtn = await page.locator('.hero .btn-fill').boundingBox();
   check(callBtn && callBtn.y + callBtn.height <= viewport.height, 'el botón Llamar del inicio se ve sin hacer scroll');
 
+  const urg = () => page.getAttribute('#urg-result', 'data-state');
+  check((await urg()) === 'none', 'la guía de urgencia empieza en "puedes pedir cita"');
+  await page.locator('#urgencia .sign').first().click();
+  check((await urg()) === 'urgent' && await page.locator('#urg-result .btn-fill').isVisible(), 'al marcar una señal dice "llama ya" con el botón de llamar');
+  await page.locator('#urgencia .sign').first().click();
+  check((await urg()) === 'none', 'al desmarcar vuelve a "puedes pedir cita"');
+  check((await page.getAttribute('.wa-direct a', 'href')).startsWith('https://wa.me/573105581478'), 'el botón de WhatsApp va al 310 558 1478');
+
   await page.click('#cita-form button[type=submit]');
   check((await page.textContent('#e-nombre')) !== '', 'pide el nombre');
   check((await page.textContent('#e-tel')) !== '', 'pide el celular');
