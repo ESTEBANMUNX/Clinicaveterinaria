@@ -5,10 +5,10 @@ Lo que tiene que entregar la clínica o decidir quien publique la web.
 1. **Política de tratamiento de datos** (Ley 1581 de 2012). Reemplazar el párrafo marcado `PENDIENTE` en `politica-de-datos.html` por el texto de la clínica.
 2. **Fotos.** Las 14 fotos de `img/` son de banco (entregadas por el cliente): confirmar su licencia (p. ej. Pexels permite uso comercial). Las personas que aparecen no son el equipo de la clínica; cuando haya fotos reales del equipo y del local, reemplazar sobre todo `equipo.webp`, `veterinario.webp` y `pomerania.webp`.
 3. **Dominio.** Con el dominio definido:
-   - activar el bloque comentado `PENDIENTE` del `<head>` de `index.html` (canonical, og:url, og:image);
+   - cambiar `clinicaveterinaria1.vercel.app` por el dominio en el `<head>` de `index.html` (canonical, og:url, og:image, twitter:image);
    - crear `sitemap.xml` con la URL de la página;
    - agregar la línea `Sitemap:` en `robots.txt`.
-4. **Imagen para compartir** en WhatsApp y redes: `og.jpg` de 1200x630 px.
+4. **Imagen para compartir:** `og.jpg` (1200x630) ya está hecha con la foto de banco del akita. Cambiarla cuando haya una foto propia de la clínica.
 5. **Servicios.** Confirmar la lista de servicios de `index.html` con la clínica.
 6. **Guía "¿Es una urgencia?".** Que los veterinarios revisen y ajusten la lista de señales en `index.html` (sección `#urgencia`).
 7. **Opiniones.** Pedir permiso a las clientas cuyas opiniones se resumen, o reemplazarlas por citas autorizadas.
