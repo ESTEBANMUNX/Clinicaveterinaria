@@ -250,6 +250,9 @@ footer .bottom a{text-decoration:none}
 [data-tilt].tilting,[data-tilt].tilting [style*="--d"]{transition-duration:.15s}
 @media (prefers-reduced-motion:reduce){[data-tilt]{transform:none}[data-tilt] [style*="--d"]{translate:none}}
 
+.tilt-ask{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:60px;background:var(--white);color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation}
+.tilt-ask[hidden]{display:none}
+
 /* Mobile call bar */
 .callbar{display:none}
 
@@ -334,6 +337,7 @@ footer .bottom a{text-decoration:none}
     <div class="hero-photo" data-tilt="flat">
       <span class="hero-sun" style="--d:-10" aria-hidden="true"></span>
       <img class="hero-dog" style="--d:16" src="img/akita.webp" width="1100" height="797" alt="Perro akita feliz, con la lengua afuera, recibiendo una caricia" fetchpriority="high">
+      <button class="tilt-ask" id="tilt-ask" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 9c-1 2-1 4 0 6M22 9c1 2 1 4 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mueve las fotos con tu celular</button>
       <div class="badge"><b>4.0</b><span><span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star off" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span><br>806 opiniones en Google</span></div>
     </div>
   </div>

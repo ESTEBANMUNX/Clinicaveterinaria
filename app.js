@@ -165,13 +165,26 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
   };
   const DOE = window.DeviceOrientationEvent;
   if (DOE && typeof DOE.requestPermission === 'function') {
-    // iPhone asks for permission once, after a tap that is not on a link or field
-    const ask = e => {
-      if (e.target.closest('a,button,input,select,textarea,label')) return;
-      document.removeEventListener('click', ask);
-      DOE.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', onTilt); }).catch(() => {});
+    // iPhone: Safari only shows its permission prompt after a tap.
+    // Offer a button in the hero, and also ask on the first tap anywhere that is not a link or field.
+    const btn = document.getElementById('tilt-ask');
+    let state = localStorage.getItem('tilt');
+    if (state === 'denied') return;
+    const done = () => {
+      ['touchend', 'click'].forEach(t => document.removeEventListener(t, onTap, true));
+      if (btn) btn.hidden = true;
     };
-    document.addEventListener('click', ask);
+    const ask = () => {
+      done();
+      DOE.requestPermission().then(s => {
+        localStorage.setItem('tilt', s);
+        if (s === 'granted') addEventListener('deviceorientation', onTilt);
+      }).catch(() => {});
+    };
+    const onTap = e => { if (e.target === btn || !e.target.closest('a,button,input,select,textarea,label')) ask(); };
+    ['touchend', 'click'].forEach(t => document.addEventListener(t, onTap, true));
+    // Already allowed on an earlier visit: no button, the first tap turns it on without a prompt
+    if (btn && state !== 'granted') btn.hidden = false;
   } else if (DOE) {
     addEventListener('deviceorientation', onTilt);
   }
