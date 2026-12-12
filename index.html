@@ -100,7 +100,9 @@ input,textarea{caret-color:var(--ember)}
 .live .dot{width:10px;height:10px;border-radius:50%;background:var(--check)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-photo{position:relative;margin-right:calc(-1 * (var(--gutter) + max(0px,(100vw - var(--max)) / 2)));background:#f3b6c6}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-photo{overflow:hidden}
+.hero-sun{position:absolute;width:min(70%,460px);aspect-ratio:1;border-radius:50%;background:var(--ember);right:8%;bottom:30%}
+.hero-dog{position:absolute;right:-4%;bottom:0;width:158%;height:auto;max-width:none}
 .hero-photo .badge{position:absolute;left:24px;bottom:24px;background:var(--white);border-radius:60px;padding:12px 20px 12px 14px;display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}
 .badge b{font-family:var(--display);font-size:30px;font-weight:500;color:var(--ink);letter-spacing:.04em}
 .stars{display:inline-flex;gap:2px;vertical-align:-2px}
@@ -144,14 +146,18 @@ input,textarea{caret-color:var(--ember)}
 /* Services */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .tile{background:var(--fog);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
-.swatch{border-radius:14px;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:18px 20px}
-.swatch span{font-family:var(--display);font-weight:500;font-size:44px;line-height:.9;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
-.s-blush{background:var(--blush)} .s-sky{background:var(--sky)} .s-mint{background:var(--mint)}
-.s-sun{background:#ffe08a} .s-lav{background:#e4dcff}
+.swatch{--sw:var(--fog);background:var(--sw);border-radius:14px;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:0;position:relative;overflow:hidden;isolation:isolate}
+.swatch img{position:absolute;left:-6%;top:-6%;width:112%;height:112%;max-width:none;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.swatch::after{content:"";position:absolute;inset:0;background:var(--sw);mix-blend-mode:multiply;opacity:.9;transition:opacity .6s ease;pointer-events:none}
+.swatch.is-live img{filter:none} .swatch.is-live::after{opacity:0}
+@media (hover:hover) and (pointer:fine){.tile:hover .swatch img{filter:none}.tile:hover .swatch::after{opacity:0}}
+.swatch span{position:relative;z-index:1;background:var(--sw);padding:14px 18px 8px 20px;border-radius:0 14px 0 0;font-family:var(--display);font-weight:500;font-size:44px;line-height:.9;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.s-blush{--sw:var(--blush)} .s-sky{--sw:var(--sky)} .s-mint{--sw:var(--mint)}
+.s-sun{--sw:#ffe08a} .s-lav{--sw:#e4dcff}
 .tile h3{margin:0;font-size:20px;font-weight:500;letter-spacing:.04em;line-height:1.3}
 .tile p{margin:0;font-size:15px}
 .tile-urgent{background:var(--ink);color:var(--white)}
-.tile-urgent .swatch{background:var(--ember)}
+.tile-urgent .swatch{--sw:var(--ember)}
 .tile-urgent .swatch span{color:var(--ink)}
 .tile-urgent a{color:var(--white);font-weight:600}
 
@@ -159,6 +165,8 @@ input,textarea{caret-color:var(--ember)}
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .about-photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--sky)}
 .about-photo img{width:100%;height:100%;object-fit:cover}
+.about-media{position:relative;margin:0 24px 24px 0}
+.about-inset{position:absolute;right:-24px;bottom:-24px;width:36%;aspect-ratio:1;height:auto;border-radius:50%;border:6px solid var(--white);object-fit:cover}
 .about h2{font-size:30px;font-weight:600;letter-spacing:.06em;line-height:1.15;margin:0 0 16px}
 .checks{list-style:none;padding:0;margin:28px 0 36px;display:flex;flex-direction:column;gap:10px}
 .checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
@@ -167,8 +175,12 @@ input,textarea{caret-color:var(--ember)}
 /* Testimonials */
 .voices{background:var(--ink);color:var(--white)}
 .voices .display{color:var(--white);font-size:clamp(56px,8.4vw,124px);line-height:.88;letter-spacing:.06em;max-width:12ch}
-.voices-top{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
-.score{border-left:1px solid rgba(255,255,255,.2);padding-left:32px}
+.voices-top{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end;margin-bottom:64px}
+.voices-head{display:flex;flex-direction:column;gap:40px}
+.score{border-top:1px solid rgba(255,255,255,.2);padding-top:28px;max-width:420px}
+.voices-photo{position:relative;margin:clamp(90px,10vw,150px) 0 0}
+.voices-photo .frame{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#2a2760}
+.voices-cat{position:absolute;left:8%;bottom:calc(100% - 3px);width:84%;height:auto;pointer-events:none}
 .score b{display:block;font-family:var(--display);font-weight:500;font-size:96px;line-height:.9;letter-spacing:.04em}
 .score .stars{font-size:22px}
 .score p{margin:8px 0 0;font-size:15px;opacity:.85}
@@ -184,6 +196,7 @@ input,textarea{caret-color:var(--ember)}
 .note{margin-top:28px;background:rgba(255,255,255,.45);border-radius:20px;padding:20px 24px;font-size:15px}
 .note strong{color:var(--ink)}
 .wa-direct{margin-top:20px}
+.citas-photo{margin:28px 0 0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.45)}
 form{background:var(--white);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
@@ -210,7 +223,9 @@ form .btn{justify-self:start;grid-column:1/-1}
 
 /* Location */
 .where .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+.map-wrap{position:relative;height:100%;margin-bottom:40px}
 .map{border-radius:20px;overflow:hidden;background:var(--fog);height:100%;min-height:440px}
+.road{position:absolute;left:-24px;bottom:-40px;width:min(42%,260px);aspect-ratio:4/3;margin:0;border-radius:20px;overflow:hidden;border:6px solid var(--white);background:var(--sky)}
 .map iframe{border:0;width:100%;height:100%;min-height:440px;display:block}
 dl{margin:32px 0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ash)}
 dt,dd{padding:14px 0;border-bottom:1px solid var(--ash);margin:0;font-size:15px}
@@ -223,6 +238,17 @@ footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;a
 footer .big{font-family:var(--display);font-weight:500;font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;margin:0}
 footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:14px;opacity:.85}
 footer .bottom a{text-decoration:none}
+
+/* Photos: tilt on hover (desktop) or with the phone's motion sensors */
+.about-photo img,.voices-photo .frame img,.citas-photo img,.road img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.citas-photo img{object-position:50% 38%}
+.urg-panel{position:relative;margin-top:96px}
+.urg-cat{position:absolute;right:28px;bottom:calc(100% - 2px);width:150px;height:auto;pointer-events:none}
+[data-tilt]{--mx:0;--my:0;transform:perspective(900px) rotateX(calc(var(--my) * -4deg)) rotateY(calc(var(--mx) * 5deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+[data-tilt="flat"]{transform:none}
+[data-tilt] [style*="--d"]{translate:calc(var(--mx) * var(--d) * 1px) calc(var(--my) * var(--d) * 1px);transition:translate .6s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+[data-tilt].tilting,[data-tilt].tilting [style*="--d"]{transition-duration:.15s}
+@media (prefers-reduced-motion:reduce){[data-tilt]{transform:none}[data-tilt] [style*="--d"]{translate:none}}
 
 /* Mobile call bar */
 .callbar{display:none}
@@ -239,6 +265,14 @@ footer .bottom a{text-decoration:none}
   .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid3,.quotes,.signs{grid-template-columns:1fr}
   .urgencia .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .urg-panel{margin-top:110px}
+  .hero-dog{width:118%;right:-6%}
+  .hero-sun{width:62%;right:6%;bottom:22%}
+  .urg-cat{width:130px;right:16px}
+  .voices-photo{max-width:420px;margin-top:120px}
+  .about-media{max-width:520px}
+  .road{left:12px;bottom:-32px;width:44%}
+  .map-wrap{margin-bottom:48px}
   .urg-panel{padding:16px;gap:16px}
   .urg-result{padding:20px}
   .urg-result .btn{flex:1 1 100%;justify-content:center;padding:15px 18px;font-size:15px}
@@ -297,9 +331,9 @@ footer .bottom a{text-decoration:none}
       </div>
       <a class="hero-link" href="#urgencia">¿No sabes si es urgente? Revisa las señales</a>
     </div>
-    <div class="hero-photo">
-      <!-- Foto tomada de la ficha de Google Maps: reemplazar por una foto propia de la clínica -->
-      <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLf7xiJwOLzv4ETULQro1FtKvOO_u0-rIrpmEIaRH_Y8BRT5nb5ZJMbrFUFbC_Rr1uBVNQEOsrahyzpj0tWvk6f1jPIUEvM-a14quWb2mb_bl4PnU9zM8WDldZZlgEzBCAZRtyBsNA=w1200-h800-k-no" alt="Foto de la Clínica Veterinaria Animales Felices" fetchpriority="high" referrerpolicy="no-referrer" data-fallback>
+    <div class="hero-photo" data-tilt="flat">
+      <span class="hero-sun" style="--d:-10" aria-hidden="true"></span>
+      <img class="hero-dog" style="--d:16" src="img/akita.webp" width="1100" height="797" alt="Perro akita feliz, con la lengua afuera, recibiendo una caricia" fetchpriority="high">
       <div class="badge"><b>4.0</b><span><span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star off" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span><br>806 opiniones en Google</span></div>
     </div>
   </div>
@@ -325,6 +359,7 @@ footer .bottom a{text-decoration:none}
       <p class="urg-fine">Esta guía no reemplaza la valoración de un veterinario. Si tienes dudas, llama.</p>
     </div>
     <div class="urg-panel">
+      <img class="urg-cat" src="img/gato-maullando.webp" width="560" height="514" alt="" loading="lazy" decoding="async">
       <fieldset>
         <legend class="sr-only">Señales de urgencia</legend>
         <ul class="signs">
@@ -363,32 +398,32 @@ footer .bottom a{text-decoration:none}
     </div>
     <div class="grid3">
       <article class="tile tile-urgent">
-        <div class="swatch"><span>Urgencias</span></div>
+        <div class="swatch" data-tilt><img src="img/urgencias.webp" width="800" height="450" alt="Veterinarios con guantes atienden la pata de un perro" loading="lazy" decoding="async" style="--d:10"><span>Urgencias</span></div>
         <h3>Urgencias 24 horas</h3>
         <p>Vómito, dificultad para respirar, accidentes o intoxicaciones. Ven directo, sin cita, a cualquier hora. <a href="tel:+576016881334">Llama antes de salir</a>.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-blush"><span>Consulta</span></div>
+        <div class="swatch s-blush" data-tilt><img src="img/consulta.webp" width="800" height="450" alt="Gato naranja de orejas dobladas en la mesa de consulta" loading="lazy" decoding="async" style="--d:10"><span>Consulta</span></div>
         <h3>Consulta general</h3>
         <p>Revisión completa, control de peso, piel, oídos y dientes. Abrimos historia clínica para cada mascota.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-sky"><span>Hospital</span></div>
+        <div class="swatch s-sky" data-tilt><img src="img/hospital.webp" width="800" height="450" alt="Perro mayor descansando en la camilla mientras lo acarician" loading="lazy" decoding="async" style="--d:10"><span>Hospital</span></div>
         <h3>Hospitalización</h3>
         <p>Vigilancia día y noche para mascotas que necesitan tratamiento, suero o recuperarse de una cirugía.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-mint"><span>Exámenes</span></div>
+        <div class="swatch s-mint" data-tilt><img src="img/examenes.webp" width="800" height="450" alt="Perro pomerania durante una ecografía" loading="lazy" decoding="async" style="--d:10"><span>Exámenes</span></div>
         <h3>Exámenes y laboratorio</h3>
         <p>Sangre, orina y otros exámenes para saber qué tiene tu mascota y seguir su tratamiento.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-lav"><span>Cirugía</span></div>
+        <div class="swatch s-lav" data-tilt><img src="img/cirugia.webp" width="800" height="450" alt="Gata con traje posoperatorio en la mesa de procedimientos" loading="lazy" decoding="async" style="--d:10"><span>Cirugía</span></div>
         <h3>Cirugía</h3>
         <p>Esterilizaciones y procedimientos con valoración previa y control después de la operación.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-sun"><span>Vacunas</span></div>
+        <div class="swatch s-sun" data-tilt><img src="img/vacunas.webp" width="800" height="450" alt="Perro sonriente mientras preparan su vacuna" loading="lazy" decoding="async" style="--d:10"><span>Vacunas</span></div>
         <h3>Vacunación</h3>
         <p>Plan de vacunas y desparasitación para cachorros, gatitos y adultos, con su carné al día.</p>
       </article>
@@ -398,9 +433,9 @@ footer .bottom a{text-decoration:none}
 
 <section class="section about" id="nosotros" style="padding-top:0">
   <div class="wrap">
-    <div class="about-photo">
-      <!-- Foto tomada de la ficha de Google Maps: reemplazar por una foto del equipo -->
-      <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QyRr-iaGgHN4gqijyESLN-b__ronveMCp9mN5bJ11oPqPut1CO4IGSgCGokoYJKDIHIojDPkTq6w_K69Wxos1kGFhr-s_fha7grCB3tAfGEzOPXKAYchIiAFuwJ2buRYYcn4sAbA=w1200-h800-k-no" alt="Foto de la Clínica Veterinaria Animales Felices" loading="lazy" referrerpolicy="no-referrer" data-fallback>
+    <div class="about-media" data-tilt>
+      <div class="about-photo"><img src="img/equipo.webp" width="720" height="900" alt="Un veterinario revisa a un perro pomerania mientras habla con su dueña" loading="lazy" decoding="async" style="--d:12"></div>
+      <img class="about-inset" style="--d:-14" src="img/gato-blanco.webp" width="360" height="360" alt="Gato blanco de pelo largo durante su revisión" loading="lazy" decoding="async">
     </div>
     <div>
       <h2>Un equipo que te conoce a ti y a tu mascota</h2>
@@ -420,12 +455,18 @@ footer .bottom a{text-decoration:none}
 <section class="section voices on-dark" id="opiniones" data-liquid="0">
   <div class="wrap">
     <div class="voices-top">
+      <div class="voices-head">
       <h2 class="display">Lo que cuentan las familias</h2>
       <div class="score">
         <b>4.0</b>
         <span class="stars" role="img" aria-label="4 de 5 estrellas"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star off" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span>
         <p>Calificación promedio de 806 opiniones en Google</p>
       </div>
+      </div>
+      <figure class="voices-photo" data-tilt>
+        <div class="frame"><img src="img/veterinario.webp" width="720" height="900" alt="Veterinario sentado junto a un perro mayor en la camilla" loading="lazy" decoding="async" style="--d:10"></div>
+        <img class="voices-cat" style="--d:-16" src="img/gato-cama.webp" width="760" height="411" alt="" loading="lazy" decoding="async">
+      </figure>
     </div>
     <div class="quotes">
       <blockquote>
@@ -450,6 +491,7 @@ footer .bottom a{text-decoration:none}
       <h2 class="display d-section">Pide tu cita</h2>
       <p class="lede">Para consultas, vacunas y controles te recomendamos pedir cita. Déjanos tus datos y te confirmamos la hora.</p>
       <div class="note"><strong>¿Es una urgencia?</strong> No esperes respuesta: ven directo o llama al <a href="tel:+576016881334"><strong>(601) 688 1334</strong></a>. Atendemos urgencias sin cita, a cualquier hora.</div>
+      <figure class="citas-photo" data-tilt><img src="img/pomerania.webp" width="720" height="900" alt="Veterinario cargando a un perro pomerania" loading="lazy" decoding="async" style="--d:10"></figure>
       <div class="actions wa-direct"><a class="btn btn-line" href="https://wa.me/573105581478?text=Hola%2C%20quiero%20pedir%20una%20cita." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
     <form id="cita-form" novalidate>
@@ -472,8 +514,11 @@ footer .bottom a{text-decoration:none}
 
 <section class="section where" id="ubicacion" data-liquid="2">
   <div class="wrap">
+    <div class="map-wrap">
     <div class="map">
       <iframe src="https://maps.google.com/maps?q=4.7470017,-74.0980054&amp;z=17&amp;output=embed" loading="lazy" title="Mapa: Clínica Veterinaria Animales Felices, Cra. 107 #143-34, Bogotá" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <figure class="road" data-tilt><img src="img/camino.webp" width="800" height="600" alt="Perro negro feliz asomado por la ventana del carro" loading="lazy" decoding="async" style="--d:12"></figure>
     </div>
     <div>
       <h2 class="display d-section">Cómo llegar</h2>

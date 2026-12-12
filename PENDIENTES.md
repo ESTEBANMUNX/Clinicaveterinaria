@@ -3,7 +3,7 @@
 Lo que tiene que entregar la clínica o decidir quien publique la web.
 
 1. **Política de tratamiento de datos** (Ley 1581 de 2012). Reemplazar el párrafo marcado `PENDIENTE` en `politica-de-datos.html` por el texto de la clínica.
-2. **Fotos propias.** Las dos fotos de `index.html` cargan desde Google Maps. Guardarlas en la carpeta del sitio (WebP, 1200 px y 600 px), cambiar los `src`, describirlas en `alt` y quitar `https://lh3.googleusercontent.com` de `img-src` en `_headers`.
+2. **Fotos.** Las 14 fotos de `img/` son de banco (entregadas por el cliente): confirmar su licencia (p. ej. Pexels permite uso comercial). Las personas que aparecen no son el equipo de la clínica; cuando haya fotos reales del equipo y del local, reemplazar sobre todo `equipo.webp`, `veterinario.webp` y `pomerania.webp`.
 3. **Dominio.** Con el dominio definido:
    - activar el bloque comentado `PENDIENTE` del `<head>` de `index.html` (canonical, og:url, og:image);
    - crear `sitemap.xml` con la URL de la página;

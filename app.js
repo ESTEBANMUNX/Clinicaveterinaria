@@ -118,3 +118,61 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
   if (img.complete && img.naturalWidth === 0) drop();
   else img.addEventListener('error', drop, { once: true });
 });
+
+// Photos: follow the cursor on desktop, the phone's tilt on mobile
+(function(){
+  const els = [...document.querySelectorAll('[data-tilt]')];
+  if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  const set = (el, x, y) => { el.style.setProperty('--mx', x.toFixed(3)); el.style.setProperty('--my', y.toFixed(3)); };
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    els.forEach(el => {
+      let raf = 0;
+      el.addEventListener('pointermove', e => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          el.classList.add('tilting');
+          set(el, clamp((e.clientX - r.left) / r.width * 2 - 1), clamp((e.clientY - r.top) / r.height * 2 - 1));
+        });
+      });
+      el.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); el.classList.remove('tilting'); set(el, 0, 0); });
+    });
+    return;
+  }
+
+  // Touch: reveal tile colors when a tile reaches the middle of the screen
+  const live = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('is-live', en.isIntersecting)),
+    { rootMargin: '-30% 0px -30% 0px' });
+  document.querySelectorAll('.swatch').forEach(s => live.observe(s));
+
+  const visible = new Set();
+  const seen = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) visible.add(en.target); else { visible.delete(en.target); set(en.target, 0, 0); }
+  }));
+  els.forEach(el => seen.observe(el));
+
+  let base = null, raf = 0, x = 0, y = 0;
+  const onTilt = e => {
+    if (e.beta == null || e.gamma == null) return;
+    const turned = Math.abs((screen.orientation && screen.orientation.angle) || window.orientation || 0) === 90;
+    const b = turned ? e.gamma : e.beta, g = turned ? e.beta : e.gamma;
+    if (!base) base = { b, g };
+    base.b += (b - base.b) * 0.02; base.g += (g - base.g) * 0.02; // slowly re-center to how the phone is held
+    x = clamp((g - base.g) / 18); y = clamp((b - base.b) / 18);
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; visible.forEach(el => { el.classList.add('tilting'); set(el, x, y); }); });
+  };
+  const DOE = window.DeviceOrientationEvent;
+  if (DOE && typeof DOE.requestPermission === 'function') {
+    // iPhone asks for permission once, after a tap that is not on a link or field
+    const ask = e => {
+      if (e.target.closest('a,button,input,select,textarea,label')) return;
+      document.removeEventListener('click', ask);
+      DOE.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', onTilt); }).catch(() => {});
+    };
+    document.addEventListener('click', ask);
+  } else if (DOE) {
+    addEventListener('deviceorientation', onTilt);
+  }
+})();
