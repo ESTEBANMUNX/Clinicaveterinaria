@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clínica Veterinaria Animales Felices · Urgencias 24 horas en Suba, Bogotá</title>
 <meta name="description" content="Clínica veterinaria en Suba, Bogotá. Abierta las 24 horas, los 7 días. Urgencias, hospitalización y exámenes para perros y gatos. Llama al (601) 688 1334.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#161345">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
@@ -18,9 +20,9 @@
 <meta property="og:image" content="https://DOMINIO/og.jpg">
 -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/akita-640.webp" as="image" imagesrcset="img/akita-640.webp 640w, img/akita.webp 1100w" imagesizes="(max-width:960px) 118vw, 700px" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,6 +36,9 @@
 }
 </script>
 <style>
+@font-face{font-family:'Antonio';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/antonio.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/dm-sans.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}
 :root{
   --ink:#161345; --cocoa:#321004; --ember:#ff7f00;
   --blush:#ffcfdb; --sky:#d7ecff; --mint:#60c4bf;
@@ -226,6 +231,8 @@ form .btn{justify-self:start;grid-column:1/-1}
 .map-wrap{position:relative;height:100%;margin-bottom:40px}
 .map{border-radius:20px;overflow:hidden;background:var(--fog);height:100%;min-height:440px}
 .road{position:absolute;left:-24px;bottom:-40px;width:min(42%,260px);aspect-ratio:4/3;margin:0;border-radius:20px;overflow:hidden;border:6px solid var(--white);background:var(--sky)}
+.map-cover{height:100%;min-height:inherit;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.map-cover p{margin:0;font-family:var(--display);font-size:clamp(28px,4vw,44px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
 .map iframe{border:0;width:100%;height:100%;min-height:440px;display:block}
 dl{margin:32px 0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ash)}
 dt,dd{padding:14px 0;border-bottom:1px solid var(--ash);margin:0;font-size:15px}
@@ -336,7 +343,7 @@ footer .bottom a{text-decoration:none}
     </div>
     <div class="hero-photo" data-tilt="flat">
       <span class="hero-sun" style="--d:-10" aria-hidden="true"></span>
-      <img class="hero-dog" style="--d:16" src="img/akita.webp" width="1100" height="797" alt="Perro akita feliz, con la lengua afuera, recibiendo una caricia" fetchpriority="high">
+      <img class="hero-dog" style="--d:16" src="img/akita.webp" srcset="img/akita-640.webp 640w, img/akita.webp 1100w" sizes="(max-width:960px) 118vw, 700px" width="1100" height="797" alt="Perro akita feliz, con la lengua afuera, recibiendo una caricia" fetchpriority="high">
       <button class="tilt-ask" id="tilt-ask" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 9c-1 2-1 4 0 6M22 9c1 2 1 4 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Mueve las fotos con tu celular</button>
       <div class="badge"><b>4.0</b><span><span class="stars" aria-hidden="true"><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="star off" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span><br>806 opiniones en Google</span></div>
     </div>
@@ -363,7 +370,7 @@ footer .bottom a{text-decoration:none}
       <p class="urg-fine">Esta guía no reemplaza la valoración de un veterinario. Si tienes dudas, llama.</p>
     </div>
     <div class="urg-panel">
-      <img class="urg-cat" src="img/gato-maullando.webp" width="560" height="514" alt="" loading="lazy" decoding="async">
+      <img class="urg-cat" src="img/gato-maullando.webp" srcset="img/gato-maullando-300.webp 300w, img/gato-maullando.webp 560w" sizes="150px" width="560" height="514" alt="" loading="lazy" decoding="async">
       <fieldset>
         <legend class="sr-only">Señales de urgencia</legend>
         <ul class="signs">
@@ -402,32 +409,32 @@ footer .bottom a{text-decoration:none}
     </div>
     <div class="grid3">
       <article class="tile tile-urgent">
-        <div class="swatch" data-tilt><img src="img/urgencias.webp" width="800" height="450" alt="Veterinarios con guantes atienden la pata de un perro" loading="lazy" decoding="async" style="--d:10"><span>Urgencias</span></div>
+        <div class="swatch" data-tilt><img src="img/urgencias.webp" srcset="img/urgencias-480.webp 480w, img/urgencias.webp 800w" sizes="(max-width:960px) 88vw, 340px" width="800" height="450" alt="Veterinarios con guantes atienden la pata de un perro" loading="lazy" decoding="async" style="--d:10"><span>Urgencias</span></div>
         <h3>Urgencias 24 horas</h3>
         <p>Vómito, dificultad para respirar, accidentes o intoxicaciones. Ven directo, sin cita, a cualquier hora. <a href="tel:+576016881334">Llama antes de salir</a>.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-blush" data-tilt><img src="img/consulta.webp" width="800" height="450" alt="Gato naranja de orejas dobladas en la mesa de consulta" loading="lazy" decoding="async" style="--d:10"><span>Consulta</span></div>
+        <div class="swatch s-blush" data-tilt><img src="img/consulta.webp" srcset="img/consulta-480.webp 480w, img/consulta.webp 800w" sizes="(max-width:960px) 88vw, 340px" width="800" height="450" alt="Gato naranja de orejas dobladas en la mesa de consulta" loading="lazy" decoding="async" style="--d:10"><span>Consulta</span></div>
         <h3>Consulta general</h3>
         <p>Revisión completa, control de peso, piel, oídos y dientes. Abrimos historia clínica para cada mascota.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-sky" data-tilt><img src="img/hospital.webp" width="800" height="450" alt="Perro mayor descansando en la camilla mientras lo acarician" loading="lazy" decoding="async" style="--d:10"><span>Hospital</span></div>
+        <div class="swatch s-sky" data-tilt><img src="img/hospital.webp" srcset="img/hospital-480.webp 480w, img/hospital.webp 800w" sizes="(max-width:960px) 88vw, 340px" width="800" height="450" alt="Perro mayor descansando en la camilla mientras lo acarician" loading="lazy" decoding="async" style="--d:10"><span>Hospital</span></div>
         <h3>Hospitalización</h3>
         <p>Vigilancia día y noche para mascotas que necesitan tratamiento, suero o recuperarse de una cirugía.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-mint" data-tilt><img src="img/examenes.webp" width="800" height="450" alt="Perro pomerania durante una ecografía" loading="lazy" decoding="async" style="--d:10"><span>Exámenes</span></div>
+        <div class="swatch s-mint" data-tilt><img src="img/examenes.webp" srcset="img/examenes-480.webp 480w, img/examenes.webp 800w" sizes="(max-width:960px) 88vw, 340px" width="800" height="450" alt="Perro pomerania durante una ecografía" loading="lazy" decoding="async" style="--d:10"><span>Exámenes</span></div>
         <h3>Exámenes y laboratorio</h3>
         <p>Sangre, orina y otros exámenes para saber qué tiene tu mascota y seguir su tratamiento.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-lav" data-tilt><img src="img/cirugia.webp" width="800" height="450" alt="Gata con traje posoperatorio en la mesa de procedimientos" loading="lazy" decoding="async" style="--d:10"><span>Cirugía</span></div>
+        <div class="swatch s-lav" data-tilt><img src="img/cirugia.webp" srcset="img/cirugia-480.webp 480w, img/cirugia.webp 800w" sizes="(max-width:960px) 88vw, 340px" width="800" height="450" alt="Gata con traje posoperatorio en la mesa de procedimientos" loading="lazy" decoding="async" style="--d:10"><span>Cirugía</span></div>
         <h3>Cirugía</h3>
         <p>Esterilizaciones y procedimientos con valoración previa y control después de la operación.</p>
       </article>
       <article class="tile">
-        <div class="swatch s-sun" data-tilt><img src="img/vacunas.webp" width="800" height="450" alt="Perro sonriente mientras preparan su vacuna" loading="lazy" decoding="async" style="--d:10"><span>Vacunas</span></div>
+        <div class="swatch s-sun" data-tilt><img src="img/vacunas.webp" srcset="img/vacunas-480.webp 480w, img/vacunas.webp 800w" sizes="(max-width:960px) 88vw, 340px" width="800" height="450" alt="Perro sonriente mientras preparan su vacuna" loading="lazy" decoding="async" style="--d:10"><span>Vacunas</span></div>
         <h3>Vacunación</h3>
         <p>Plan de vacunas y desparasitación para cachorros, gatitos y adultos, con su carné al día.</p>
       </article>
@@ -438,7 +445,7 @@ footer .bottom a{text-decoration:none}
 <section class="section about" id="nosotros" style="padding-top:0">
   <div class="wrap">
     <div class="about-media" data-tilt>
-      <div class="about-photo"><img src="img/equipo.webp" width="720" height="900" alt="Un veterinario revisa a un perro pomerania mientras habla con su dueña" loading="lazy" decoding="async" style="--d:12"></div>
+      <div class="about-photo"><img src="img/equipo.webp" srcset="img/equipo-480.webp 480w, img/equipo.webp 720w" sizes="(max-width:960px) 92vw, 560px" width="720" height="900" alt="Un veterinario revisa a un perro pomerania mientras habla con su dueña" loading="lazy" decoding="async" style="--d:12"></div>
       <img class="about-inset" style="--d:-14" src="img/gato-blanco.webp" width="360" height="360" alt="Gato blanco de pelo largo durante su revisión" loading="lazy" decoding="async">
     </div>
     <div>
@@ -468,8 +475,8 @@ footer .bottom a{text-decoration:none}
       </div>
       </div>
       <figure class="voices-photo" data-tilt>
-        <div class="frame"><img src="img/veterinario.webp" width="720" height="900" alt="Veterinario sentado junto a un perro mayor en la camilla" loading="lazy" decoding="async" style="--d:10"></div>
-        <img class="voices-cat" style="--d:-16" src="img/gato-cama.webp" width="760" height="411" alt="" loading="lazy" decoding="async">
+        <div class="frame"><img src="img/veterinario.webp" srcset="img/veterinario-480.webp 480w, img/veterinario.webp 720w" sizes="(max-width:960px) 92vw, 460px" width="720" height="900" alt="Veterinario sentado junto a un perro mayor en la camilla" loading="lazy" decoding="async" style="--d:10"></div>
+        <img class="voices-cat" style="--d:-16" src="img/gato-cama.webp" srcset="img/gato-cama-420.webp 420w, img/gato-cama.webp 760w" sizes="(max-width:960px) 84vw, 380px" width="760" height="411" alt="" loading="lazy" decoding="async">
       </figure>
     </div>
     <div class="quotes">
@@ -495,7 +502,7 @@ footer .bottom a{text-decoration:none}
       <h2 class="display d-section">Pide tu cita</h2>
       <p class="lede">Para consultas, vacunas y controles te recomendamos pedir cita. Déjanos tus datos y te confirmamos la hora.</p>
       <div class="note"><strong>¿Es una urgencia?</strong> No esperes respuesta: ven directo o llama al <a href="tel:+576016881334"><strong>(601) 688 1334</strong></a>. Atendemos urgencias sin cita, a cualquier hora.</div>
-      <figure class="citas-photo" data-tilt><img src="img/pomerania.webp" width="720" height="900" alt="Veterinario cargando a un perro pomerania" loading="lazy" decoding="async" style="--d:10"></figure>
+      <figure class="citas-photo" data-tilt><img src="img/pomerania.webp" srcset="img/pomerania-480.webp 480w, img/pomerania.webp 720w" sizes="(max-width:960px) 92vw, 480px" width="720" height="900" alt="Veterinario cargando a un perro pomerania" loading="lazy" decoding="async" style="--d:10"></figure>
       <div class="actions wa-direct"><a class="btn btn-line" href="https://wa.me/573105581478?text=Hola%2C%20quiero%20pedir%20una%20cita." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
     <form id="cita-form" novalidate>
@@ -520,9 +527,13 @@ footer .bottom a{text-decoration:none}
   <div class="wrap">
     <div class="map-wrap">
     <div class="map">
-      <iframe src="https://maps.google.com/maps?q=4.7470017,-74.0980054&amp;z=17&amp;output=embed" loading="lazy" title="Mapa: Clínica Veterinaria Animales Felices, Cra. 107 #143-34, Bogotá" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-cover" data-src="https://maps.google.com/maps?q=4.7470017,-74.0980054&amp;z=17&amp;output=embed" data-title="Mapa: Clínica Veterinaria Animales Felices, Cra. 107 #143-34, Bogotá">
+        <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="#ff7f00"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+        <p>Cra. 107 #143-34<br>Suba, Bogotá</p>
+        <a class="btn btn-fill map-load" href="https://www.google.com/maps/search/?api=1&amp;query=4.7470017,-74.0980054" target="_blank" rel="noopener">Ver el mapa</a>
+      </div>
     </div>
-    <figure class="road" data-tilt><img src="img/camino.webp" width="800" height="600" alt="Perro negro feliz asomado por la ventana del carro" loading="lazy" decoding="async" style="--d:12"></figure>
+    <figure class="road" data-tilt><img src="img/camino.webp" srcset="img/camino-480.webp 480w, img/camino.webp 800w" sizes="260px" width="800" height="600" alt="Perro negro feliz asomado por la ventana del carro" loading="lazy" decoding="async" style="--d:12"></figure>
     </div>
     <div>
       <h2 class="display d-section">Cómo llegar</h2>
@@ -564,6 +575,6 @@ footer .bottom a{text-decoration:none}
   <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=4.7470017,-74.0980054" target="_blank" rel="noopener">Cómo llegar</a>
 </div>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

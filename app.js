@@ -165,27 +165,36 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
   };
   const DOE = window.DeviceOrientationEvent;
   if (DOE && typeof DOE.requestPermission === 'function') {
-    // iPhone: Safari only shows its permission prompt after a tap.
-    // Offer a button in the hero, and also ask on the first tap anywhere that is not a link or field.
+    // iPhone: the motion sensors need permission, and Safari only shows the prompt after a tap.
     const btn = document.getElementById('tilt-ask');
-    let state = localStorage.getItem('tilt');
-    if (state === 'denied') return;
-    const done = () => {
-      ['touchend', 'click'].forEach(t => document.removeEventListener(t, onTap, true));
-      if (btn) btn.hidden = true;
-    };
-    const ask = () => {
-      done();
-      DOE.requestPermission().then(s => {
-        localStorage.setItem('tilt', s);
-        if (s === 'granted') addEventListener('deviceorientation', onTilt);
-      }).catch(() => {});
-    };
-    const onTap = e => { if (e.target === btn || !e.target.closest('a,button,input,select,textarea,label')) ask(); };
-    ['touchend', 'click'].forEach(t => document.addEventListener(t, onTap, true));
-    // Already allowed on an earlier visit: no button, the first tap turns it on without a prompt
-    if (btn && state !== 'granted') btn.hidden = false;
+    let on = false;
+    const start = () => { if (on) return; on = true; addEventListener('deviceorientation', onTilt); off(); };
+    const off = () => { ['touchend', 'click'].forEach(t => document.removeEventListener(t, onTap, true)); if (btn) btn.hidden = true; };
+    const ask = () => DOE.requestPermission().then(r => {
+      if (r === 'granted') start();
+      else { sessionStorage.setItem('tilt', 'denied'); off(); }
+    }).catch(() => {});
+    const onTap = e => { if (e.target.closest('#tilt-ask') || !e.target.closest('a,button,input,select,textarea,label')) ask(); };
+    if (sessionStorage.getItem('tilt') !== 'denied') {
+      // Allowed before in this browser: starts right away, without a tap or a button
+      DOE.requestPermission().then(r => { if (r === 'granted') start(); else if (btn) btn.hidden = false; })
+        .catch(() => { if (btn && !on) btn.hidden = false; });
+      ['touchend', 'click'].forEach(t => document.addEventListener(t, onTap, true));
+    }
   } else if (DOE) {
     addEventListener('deviceorientation', onTilt);
   }
+})();
+
+// Map: load Google Maps only when asked (it is the heaviest thing on the page)
+(function(){
+  const cover = document.querySelector('.map-cover');
+  if (!cover) return;
+  cover.querySelector('.map-load').addEventListener('click', e => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = cover.dataset.src; f.title = cover.dataset.title;
+    f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+    cover.replaceWith(f); f.focus();
+  });
 })();
