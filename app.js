@@ -198,3 +198,15 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
     cover.replaceWith(f); f.focus();
   });
 })();
+
+// Service tiles: short staggered entrance the first time the grid scrolls into view
+(function(){
+  const tiles = [...document.querySelectorAll('.tile')];
+  if (!tiles.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  tiles.forEach((t, i) => { t.style.setProperty('--i', i % 3); io.observe(t); });
+})();
